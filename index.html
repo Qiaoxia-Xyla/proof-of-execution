@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proof of Execution - Prove Your Execution Power</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">PROOF OF EXECUTION</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <span class="nav-icon">⊞</span> DASHBOARD
+                    </a>
+                    <a href="#" class="nav-link" data-page="commit">
+                        <span class="nav-icon">◉</span> COMMIT
+                    </a>
+                    <a href="#" class="nav-link" data-page="history">
+                        <span class="nav-icon">⊚</span> HISTORY
+                    </a>
+                    <a href="#" class="nav-link" data-page="profile">
+                        <span class="nav-icon">⊕</span> PROFILE
+                    </a>
+                    <a href="#" class="nav-link" data-page="leaderboard">
+                        <span class="nav-icon">≣</span> LEADERBOARD
+                    </a>
+                    <a href="#" class="nav-link" data-page="settings">
+                        <span class="nav-icon">⚙</span> SETTINGS
+                    </a>
+                </div>
+                <button class="connect-wallet-btn" id="connectWalletBtn">
+                    <span class="wallet-icon">💳</span> CONNECT WALLET
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard-page">
+                <div class="page-header">
+                    <h1>DASHBOARD</h1>
+                    <p>Prove Your Execution Power</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">EXECUTION SCORE</div>
+                        <div class="stat-value" id="dashboardScore">0</div>
+                        <div class="stat-rank" id="dashboardRank">No Rank</div>
+                        <div class="stat-icon">🏆</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">COMPLETED</div>
+                        <div class="stat-value" id="dashboardCompleted">0</div>
+                        <div class="stat-rank">of <span id="dashboardTotal">0</span> commitments</div>
+                        <div class="stat-icon">✓</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">TOTAL STAKED</div>
+                        <div class="stat-value" id="dashboardStaked">0</div>
+                        <div class="stat-rank">AVAX</div>
+                        <div class="stat-icon">💎</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">EARNED REWARDS</div>
+                        <div class="stat-value" id="dashboardRewards">0</div>
+                        <div class="stat-rank">AVAX</div>
+                        <div class="stat-icon">🎁</div>
+                    </div>
+                </div>
+
+                <!-- Profile + Recent -->
+                <div class="dashboard-grid">
+                    <!-- Profile Card -->
+                    <div class="profile-card">
+                        <h2>YOUR PROFILE</h2>
+                        <div class="profile-content">
+                            <div class="profile-score" id="profileScoreLarge">0</div>
+                            <div class="profile-address" id="profileAddressShort">Not Connected</div>
+                            <div class="profile-badge" id="profileBadgeLarge">No Rank</div>
+                            <div class="profile-stats">
+                                <div class="profile-stat">
+                                    <span>Completion Rate</span>
+                                    <span class="profile-stat-value" id="profileCompletionRate">0%</span>
+                                </div>
+                                <div class="profile-stat">
+                                    <span>Trust Score</span>
+                                    <span class="profile-stat-value profile-trust" id="profileTrustScore">No Data</span>
+                                </div>
+                            </div>
+                            <button class="btn-primary btn-full" onclick="app.goToPage('profile')">VIEW FULL PROFILE →</button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Commitments -->
+                    <div class="recent-card">
+                        <div class="recent-header">
+                            <h2>RECENT COMMITMENTS</h2>
+                            <a href="#" onclick="app.goToPage('history'); return false;" class="view-all">VIEW ALL</a>
+                        </div>
+                        <div class="recent-list" id="recentCommitments">
+                            <div class="empty-state">No commitments yet. Make your first commitment!</div>
+                        </div>
+                        <button class="btn-primary btn-full" onclick="app.goToPage('commit')">MAKE NEW COMMITMENT</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commit Page -->
+            <div class="page" id="commit-page">
+                <div class="page-header">
+                    <h1>MAKE A COMMITMENT</h1>
+                    <p>Stake AVAX to prove you'll deliver.</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="commitmentForm">
+                        <div class="form-group">
+                            <label>TITLE *</label>
+                            <input type="text" id="commitTitle" placeholder="e.g., Ship MVP by Friday" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>DESCRIPTION</label>
+                            <textarea id="commitDescription" placeholder="Describe what you'll deliver..." rows="5"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>STAKE AMOUNT (AVAX) *</label>
+                                <input type="number" id="commitStake" placeholder="0.0" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>DEADLINE *</label>
+                                <input type="date" id="commitDeadline" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-full">⚡ CREATE COMMITMENT</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- History Page -->
+            <div class="page" id="history-page">
+                <div class="page-header">
+                    <h1>EXECUTION HISTORY</h1>
+                    <p>Track all your commitments.</p>
+                </div>
+
+                <div class="history-controls">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">ALL</button>
+                        <button class="filter-btn" data-filter="in-progress">IN PROGRESS</button>
+                        <button class="filter-btn" data-filter="completed">COMPLETED</button>
+                        <button class="filter-btn" data-filter="failed">FAILED</button>
+                    </div>
+                    <input type="text" class="search-input" id="searchCommitments" placeholder="Search commitments...">
+                </div>
+
+                <div class="table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>TITLE</th>
+                                <th>STATUS</th>
+                                <th>STAKE</th>
+                                <th>DEADLINE</th>
+                                <th>COMPLETED</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr><td colspan="5" class="empty-state">No commitments yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page" id="profile-page">
+                <div class="profile-header">
+                    <div class="profile-banner" id="profileBannerColor"></div>
+                    <div class="profile-main">
+                        <div class="profile-score-large" id="profileScoreLargeMain">0</div>
+                        <div class="profile-info">
+                            <div class="profile-address-main" id="profileAddressMain">Not Connected</div>
+                            <div class="profile-badge-main" id="profileBadgeMain">No Rank</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-stats-grid">
+                    <div class="profile-stat-box">
+                        <div class="stat-label">TOTAL COMMITMENTS</div>
+                        <div class="stat-big" id="profileTotalCommitments">0</div>
+                    </div>
+                    <div class="profile-stat-box">
+                        <div class="stat-label">COMPLETION RATE</div>
+                        <div class="stat-big" id="profileCompletionRateMain">0%</div>
+                    </div>
+                    <div class="profile-stat-box">
+                        <div class="stat-label">TOTAL STAKED</div>
+                        <div class="stat-big" id="profileTotalStakedMain">0 AVAX</div>
+                    </div>
+                    <div class="profile-stat-box">
+                        <div class="stat-label">REWARDS EARNED</div>
+                        <div class="stat-big" id="profileRewardsEarnedMain">0 AVAX</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>📈 EXECUTION SCORE OVER TIME</h3>
+                    <div class="chart-placeholder">
+                        <canvas id="executionChart" width="100%" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>• RECENT ACTIVITY</h3>
+                    <div id="recentActivity" class="activity-list">
+                        <div class="empty-state">No activity yet</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Page -->
+            <div class="page" id="leaderboard-page">
+                <div class="page-header">
+                    <h1>LEADERBOARD</h1>
+                    <p>Top Executors</p>
+                </div>
+
+                <div class="leaderboard-search">
+                    <input type="text" id="leaderboardSearch" placeholder="Search by address...">
+                </div>
+
+                <div class="top-3">
+                    <div class="top-rank rank-2" id="topRank2">
+                        <div class="rank-number">#2</div>
+                        <div class="rank-address">Loading...</div>
+                        <div class="rank-score">0</div>
+                        <div class="rank-badge">No Rank</div>
+                        <div class="rank-completion">0% completion</div>
+                    </div>
+
+                    <div class="top-rank rank-1" id="topRank1">
+                        <div class="rank-number">#1</div>
+                        <div class="rank-address">Loading...</div>
+                        <div class="rank-score">0</div>
+                        <div class="rank-badge">No Rank</div>
+                        <div class="rank-completion">0% completion</div>
+                    </div>
+
+                    <div class="top-rank rank-3" id="topRank3">
+                        <div class="rank-number">#3</div>
+                        <div class="rank-address">Loading...</div>
+                        <div class="rank-score">0</div>
+                        <div class="rank-badge">No Rank</div>
+                        <div class="rank-completion">0% completion</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>RANK</th>
+                                <th>ADDRESS</th>
+                                <th>SCORE</th>
+                                <th>BADGE</th>
+                                <th>COMPLETION</th>
+                                <th>STAKED</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardTableBody">
+                            <tr><td colspan="6" class="empty-state">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settings-page">
+                <div class="page-header">
+                    <h1>SETTINGS</h1>
+                    <p>Manage your preferences.</p>
+                </div>
+
+                <div class="settings-section">
+                    <h3>PRIVACY</h3>
+                    <div class="settings-item">
+                        <div class="settings-text">
+                            <div class="settings-title">Public Profile</div>
+                            <div class="settings-desc">Allow others to view your profile</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="publicProfile" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-text">
+                            <div class="settings-title">Show Stake Amounts</div>
+                            <div class="settings-desc">Display stake amounts on your public profile</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="showStakes" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>NOTIFICATIONS</h3>
+                    <div class="settings-item">
+                        <div class="settings-text">
+                            <div class="settings-title">Deadline Reminders</div>
+                            <div class="settings-desc">Get notified before deadlines</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="deadlineReminders" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-text">
+                            <div class="settings-title">Completion Alerts</div>
+                            <div class="settings-desc">Get notified when commitments are verified</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="completionAlerts" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-text">
+                            <div class="settings-title">Leaderboard Updates</div>
+                            <div class="settings-desc">Notify when your rank changes</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="leaderboardUpdates">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <button class="btn-secondary" onclick="app.disconnectWallet()">DISCONNECT WALLET</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
